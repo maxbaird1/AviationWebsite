@@ -1,0 +1,54 @@
+
+/* General page styling */
+body {
+    font-family: Arial, sans-serif;
+    color: #1c2b3a;
+    margin: 0;
+    background-color: #f4f7fb;
+}
+
+/* Main hero section */
+.hero-section {
+    background: linear-gradient(135deg, #102b46, #2875a8);
+    color: white;
+    padding: 100px 20px;
+}
+
+/* Topic cards */
+.topic-card {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    height: 100%;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.topic-card h3 {
+    color: #17649b;
+    margin-bottom: 15px;
+}
+
+/* Footer */
+footer {
+    margin-top: 60px;
+}
+/* Resume styling */
+main section h2 {
+    border-bottom: 2px solid #17649b;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+main section h4 {
+    color: #102b46;
+    margin-top: 20px;
+}
+
+main section p,
+main section li {
+    line-height: 1.7;
+}
+
+main section {
+    padding: 10px 0;
+}

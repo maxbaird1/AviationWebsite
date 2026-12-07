@@ -1,0 +1,102 @@
+
+/* Overall page styling */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #1c2b3a;
+    background-color: #eaf2f8;
+}
+
+/* Navigation bar */
+nav {
+    background-color: #102b46;
+    padding: 18px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 15px;
+    font-weight: bold;
+}
+
+/* Main heading */
+header {
+    background-color: #17649b;
+    color: white;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+/* Content sections */
+.content-section {
+    background-color: white;
+    margin: 30px auto;
+    padding: 30px;
+    max-width: 1000px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* Section headings */
+h2 {
+    color: #17649b;
+}
+
+/* Footer */
+footer {
+    background-color: #102b46;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+footer a {
+    color: white;
+}
+
+/* Aircraft photograph */
+.aircraft-image {
+    width: 100%;
+    max-width: 850px;
+    display: block;
+    margin: 20px auto;
+    border-radius: 12px;
+}
+
+/* Image credit */
+.image-credit {
+    text-align: center;
+    font-size: 13px;
+    color: #666;
+}
+
+/* Responsive YouTube video */
+.video-container {
+    position: relative;
+    width: 100%;
+    max-width: 850px;
+    margin: 20px auto;
+    aspect-ratio: 16 / 9;
+}
+
+.video-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 12px;
+}
+
+/* Tableau dashboard */
+.tableau-container {
+    width: 100%;
+    height: 650px;
+    margin: 20px auto;
+}
+
+.tableau-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}

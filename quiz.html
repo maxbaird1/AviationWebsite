@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commercial Aviation Quiz</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #eaf2f8;
+            color: #1c2b3a;
+        }
+
+        nav {
+            background-color: #102b46;
+            padding: 18px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+            font-weight: bold;
+        }
+
+        .quiz-container {
+            max-width: 750px;
+            margin: 60px auto;
+            padding: 35px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1, h2 {
+            color: #17649b;
+        }
+
+        .answer-button {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            margin: 12px 0;
+            background-color: #edf4fa;
+            border: 2px solid #17649b;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            text-align: left;
+        }
+
+        .answer-button:hover:not(:disabled) {
+            background-color: #d3e8f7;
+        }
+
+        .answer-button:disabled {
+            cursor: default;
+            opacity: 0.85;
+        }
+
+        #feedback {
+            margin: 20px 0;
+            font-weight: bold;
+        }
+
+        #next-button, #restart-button {
+            background-color: #17649b;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        #next-button:hover, #restart-button:hover {
+            background-color: #102b46;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .score {
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="scratch.html">Explore Aviation</a>
+    </nav>
+
+    <div class="quiz-container">
+
+        <h1>Commercial Aviation Quiz</h1>
+
+        <p>
+            Test your knowledge of commercial aircraft,
+            airlines, airports, and aviation technology!
+        </p>
+
+        <div id="quiz">
+            <p id="progress"></p>
+            <p class="score" id="score">Score: 0</p>
+
+            <h2 id="question"></h2>
+
+            <div id="answers"></div>
+
+            <p id="feedback"></p>
+
+            <button id="next-button" class="hidden" onclick="nextQuestion()">
+                Next Question
+            </button>
+        </div>
+
+        <div id="results" class="hidden">
+            <h2>Quiz Complete!</h2>
+            <p id="final-score"></p>
+            <p id="message"></p>
+
+            <button id="restart-button" onclick="restartQuiz()">
+                Try Again
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "Which company manufactures the A350?",
+                answers: ["Boeing", "Airbus", "Embraer", "Bombardier"],
+                correct: 1,
+                explanation: "Airbus manufactures the A350 family of wide-body aircraft."
+            },
+            {
+                question: "What is the primary purpose of a commercial airline?",
+                answers: [
+                    "Transport passengers and cargo",
+                    "Build airports",
+                    "Manufacture aircraft engines",
+                    "Control air traffic"
+                ],
+                correct: 0,
+                explanation: "Commercial airlines transport passengers and cargo between destinations."
+            },
+            {
+                question: "Which aircraft is known as the Dreamliner?",
+                answers: ["Airbus A380", "Boeing 737", "Boeing 787", "Airbus A320"],
+                correct: 2,
+                explanation: "The Boeing 787 family is commonly known as the Dreamliner."
+            },
+            {
+                question: "What does ATC stand for?",
+                answers: [
+                    "Aircraft Travel Control",
+                    "Air Traffic Control",
+                    "Airline Transportation Company",
+                    "Automatic Travel Center"
+                ],
+                correct: 1,
+                explanation: "Air Traffic Control helps manage aircraft movement safely."
+            },
+            {
+                question: "Which aircraft is a double-deck passenger airplane?",
+                answers: ["Boeing 737", "Airbus A320", "Boeing 747", "Embraer E175"],
+                correct: 2,
+                explanation: "The Boeing 747 has a distinctive partial upper passenger deck."
+            },
+            {
+                question: "What is the main purpose of an airport runway?",
+                answers: [
+                    "Store aircraft overnight",
+                    "Load passenger luggage",
+                    "Allow aircraft to take off and land",
+                    "Refuel airport vehicles"
+                ],
+                correct: 2,
+                explanation: "Runways are prepared surfaces used for aircraft takeoffs and landings."
+            },
+            {
+                question: "Which aircraft manufacturer produces the 737?",
+                answers: ["Airbus", "Boeing", "Cessna", "Embraer"],
+                correct: 1,
+                explanation: "The Boeing 737 is one of the world's most widely used commercial jet families."
+            },
+            {
+                question: "What does a flight number help identify?",
+                answers: [
+                    "A particular airline flight",
+                    "The aircraft's engine size",
+                    "The airport runway length",
+                    "The pilot's license"
+                ],
+                correct: 0,
+                explanation: "Flight numbers identify scheduled airline services."
+            },
+            {
+                question: "What is a wide-body aircraft?",
+                answers: [
+                    "An aircraft with two passenger aisles",
+                    "An aircraft without windows",
+                    "A small private airplane",
+                    "An aircraft designed only for cargo"
+                ],
+                correct: 0,
+                explanation: "Wide-body passenger aircraft generally have two aisles in the cabin."
+            },
+            {
+                question: "Which instrument helps pilots determine altitude?",
+                answers: ["Compass", "Altimeter", "Radio", "Clock"],
+                correct: 1,
+                explanation: "An altimeter indicates an aircraft's altitude."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+
+        function showQuestion() {
+            answered = false;
+
+            const q = questions[currentQuestion];
+
+            document.getElementById("progress").textContent =
+                "Question " + (currentQuestion + 1) + " of " + questions.length;
+
+            document.getElementById("score").textContent = "Score: " + score;
+
+            document.getElementById("question").textContent = q.question;
+
+            document.getElementById("feedback").textContent = "";
+
+            document.getElementById("next-button").classList.add("hidden");
+
+            const answersDiv = document.getElementById("answers");
+            answersDiv.innerHTML = "";
+
+            q.answers.forEach((answer, index) => {
+                const button = document.createElement("button");
+
+                button.textContent = answer;
+                button.className = "answer-button";
+
+                button.onclick = function() {
+                    checkAnswer(index);
+                };
+
+                answersDiv.appendChild(button);
+            });
+        }
+
+        function checkAnswer(selected) {
+            if (answered) return;
+
+            answered = true;
+
+            const q = questions[currentQuestion];
+            const buttons = document.querySelectorAll(".answer-button");
+            const feedback = document.getElementById("feedback");
+
+            buttons.forEach(button => button.disabled = true);
+
+            if (selected === q.correct) {
+                score++;
+                feedback.textContent = "Correct! " + q.explanation;
+            } else {
+                feedback.textContent =
+                    "Not quite. The correct answer is " +
+                    q.answers[q.correct] + ". " + q.explanation;
+            }
+
+            document.getElementById("score").textContent = "Score: " + score;
+
+            document.getElementById("next-button").classList.remove("hidden");
+
+            if (currentQuestion === questions.length - 1) {
+                document.getElementById("next-button").textContent = "See Results";
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+
+            if (currentQuestion < questions.length) {
+                document.getElementById("next-button").textContent =
+                    "Next Question";
+
+                showQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById("quiz").classList.add("hidden");
+            document.getElementById("results").classList.remove("hidden");
+
+            document.getElementById("final-score").textContent =
+                "You scored " + score + " out of " + questions.length + "!";
+
+            let message = "";
+
+            if (score === 10) {
+                message = "Perfect score! You're an aviation expert!";
+            } else if (score >= 7) {
+                message = "Great job! You know your commercial aviation!";
+            } else if (score >= 4) {
+                message = "Nice work! Keep learning about aviation!";
+            } else {
+                message = "Keep studying! You'll improve with practice!";
+            }
+
+            document.getElementById("message").textContent = message;
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+
+            document.getElementById("quiz").classList.remove("hidden");
+            document.getElementById("results").classList.add("hidden");
+
+            showQuestion();
+        }
+
+        showQuestion();
+    </script>
+
+</body>
+</html>
